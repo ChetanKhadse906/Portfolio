@@ -4,20 +4,56 @@ import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 
 const projects = [
   {
-    title: 'Medicine Pill Tracker',
-    category: 'Java Application',
-    desc: 'A robust terminal application enabling users to schedule pill dosages, set repeat cycles, verify remaining stock, and generate daily adherence logs.',
-    tech: ['Java', 'OOP', 'File IO', 'JSON Parsing'],
-    gradient: 'from-orange-500/20 to-amber-600/30 border-orange-500/30',
-    techTagColor: 'text-orange-400 bg-orange-500/10',
-  },
-  {
-    title: 'Fake News Detection Platform',
-    category: 'Machine Learning & Web',
-    desc: 'An end-to-end credibility analysis app utilizing Natural Language Processing (NLP) models to predict text trustworthiness with real-time feedback dashboards.',
-    tech: ['React.js', 'Python', 'Flask', 'MySQL', 'Scikit-Learn'],
+    title: 'Smart Maintenance & Escalation System',
+    category: 'MERN Stack',
+    desc: 'Developed a MERN-based maintenance management system that allows users to raise, track, and manage maintenance complaints and tickets.',
+    highlights: [
+      'Implemented role-based authentication and authorization for users, technicians, and administrators using JWT.',
+      'Designed an automated escalation workflow to escalate unresolved complaints based on priority and SLA deadlines.',
+      'Built REST APIs for ticket creation, assignment, status tracking, escalation, and resolution using MongoDB and Express.js.',
+    ],
+    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'REST APIs'],
     gradient: 'from-blue-500/20 to-indigo-600/30 border-blue-500/30',
     techTagColor: 'text-blue-400 bg-blue-500/10',
+  },
+  {
+    title: 'Appointment Booking & Queue Management System',
+    category: 'MERN Stack & Real-Time Queue',
+    desc: 'Developed a MERN-based appointment booking and queue management system for managing appointments and real-time queue flow.',
+    highlights: [
+      'Implemented user authentication, appointment scheduling, cancellation, and status tracking using JWT and REST APIs.',
+      'Designed queue-management logic to automatically assign queue numbers and track waiting, serving, and completed appointments.',
+      'Built backend APIs and MongoDB schemas for users, appointments, queues, and service providers, ensuring efficient data management.',
+    ],
+    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'REST APIs'],
+    gradient: 'from-purple-500/20 to-pink-600/30 border-purple-500/30',
+    techTagColor: 'text-purple-400 bg-purple-500/10',
+  },
+  {
+    title: 'Fixit – Local Service Request Management System',
+    category: 'Full-Stack & Geospatial',
+    desc: 'Developed a full-stack platform connecting households with qualified neighborhood technicians for local service requests.',
+    highlights: [
+      'Implemented MongoDB geospatial queries to discover nearby technicians based on location.',
+      'Utilized MongoDB aggregation pipelines, array operations, and bitwise operations for efficient data retrieval and filtering.',
+      'Developed RESTful APIs using Node.js and Express.js to manage service requests and platform workflows.',
+    ],
+    tech: ['Node.js', 'Express.js', 'MongoDB', 'Geospatial Queries', 'Aggregation Pipelines', 'REST APIs'],
+    gradient: 'from-emerald-500/20 to-teal-600/30 border-emerald-500/30',
+    techTagColor: 'text-emerald-400 bg-emerald-500/10',
+  },
+  {
+    title: 'PhishGuard – Phishing Website Detection System',
+    category: 'Machine Learning & MERN',
+    desc: 'Developed a machine learning-based system to identify potentially malicious and phishing websites.',
+    highlights: [
+      'Implemented an XGBoost classification model using website-related features to distinguish between legitimate and phishing URLs.',
+      'Integrated the machine learning model with a MERN stack application to provide phishing detection functionality.',
+      'Applied model tuning techniques to improve classification performance and address overfitting.',
+    ],
+    tech: ['XGBoost', 'Python', 'React', 'Node.js', 'Express.js', 'MongoDB'],
+    gradient: 'from-orange-500/20 to-amber-600/30 border-orange-500/30',
+    techTagColor: 'text-orange-400 bg-orange-500/10',
   },
 ];
 
@@ -74,7 +110,7 @@ export default function Projects() {
                 <div className="absolute inset-0 bg-black/40 mix-blend-overlay"></div>
                 
                 {/* Tech logo background watermarks */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-9xl font-black text-white/5 select-none pointer-events-none uppercase tracking-wider">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-7xl sm:text-8xl font-black text-white/5 select-none pointer-events-none uppercase tracking-wider whitespace-nowrap">
                   {project.tech[0]}
                 </div>
                 
@@ -91,9 +127,20 @@ export default function Projects() {
               {/* Card Details */}
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <p className="text-sm text-slate-400 leading-relaxed mb-6">
+                  <p className="text-sm text-slate-300 leading-relaxed mb-4">
                     {project.desc}
                   </p>
+
+                  {project.highlights && (
+                    <ul className="space-y-2 mb-6">
+                      {project.highlights.map((item, idx) => (
+                        <li key={idx} className="text-xs sm:text-sm text-slate-400 leading-relaxed flex items-start gap-2">
+                          <span className="text-accent-blue mt-1 flex-shrink-0">•</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   
                   {/* Tech Tags */}
                   <div className="flex flex-wrap gap-2 mb-6">
